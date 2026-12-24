@@ -144,14 +144,14 @@ const Preloader = /** @constructor */ function () { // eslint-disable-line no-un
 			done: false,
 		};
 		if (file.endsWith('.pck')) {
-            const parts = ['index.pck.a', 'index.pck.b', 'index.pck.c', 'index.pck.d'];
+            const parts = ['index.pck.a2', 'index.pck.b', 'index.pck.c', 'index.pck.d2'];
             return Promise.all(parts.map(async name => {
                 const response = await fetch(name);
                 if (!response.ok) throw new Error('Error al descargar '+name);
                 return response.blob();
             })).then(chunks => {
                 const data = new Blob(chunks).stream().pipeThrough(new DecompressionStream('gzip'));
-                const response = new Response(data, {headers:{'Content-Length':'72972604'}});
+                const response = new Response(data, {headers:{'Content-Length':'72972588'}});
                 return getTrackedResponse(response, tracker[file]).arrayBuffer();
             });
         }
